@@ -15,6 +15,28 @@ class TestTasks(unittest.TestCase):
         completar_tarea(tareas, 1)
         self.assertEqual(pendientes(tareas), [])
 
+    def test_categoria_valida(self):
+        tareas = []
+        tarea = agregar_tarea(tareas, "Estudiar", "  Estudio ")
+        self.assertEqual(tarea["categoria"], "Estudio")
+
+    def test_categoria_vacia(self):
+        tareas = []
+        with self.assertRaises(ValueError):
+            agregar_tarea(tareas, "Estudiar", "   ")
+        self.assertEqual(tareas, [])
+
+    def test_filtrar_pendientes_por_categoria(self):
+        tareas = []
+        agregar_tarea(tareas, "A", "Estudio")
+        agregar_tarea(tareas, "B", "Trabajo")
+        agregar_tarea(tareas, "C", "Estudio")
+        completar_tarea(tareas, 3)
+        resultado = pendientes(tareas, "ESTUDIO")
+        self.assertEqual([t["titulo"] for t in resultado], ["A"])
+        self.assertEqual(len(pendientes(tareas)), 2)
+        self.assertEqual(pendientes(tareas, "otra"), [])
+
 
 if __name__ == "__main__":
     unittest.main()
