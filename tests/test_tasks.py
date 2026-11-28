@@ -37,6 +37,12 @@ class TestTasks(unittest.TestCase):
         self.assertEqual(len(pendientes(tareas)), 2)
         self.assertEqual(pendientes(tareas, "otra"), [])
 
+    def test_filtrar_categoria_inexistente_devuelve_lista_vacia(self):
+        tareas = []
+        agregar_tarea(tareas, "A", "Estudio")
+        agregar_tarea(tareas, "B", "Trabajo")
+        self.assertEqual(pendientes(tareas, "Inexistente"), [])
+
 
 if __name__ == "__main__":
     unittest.main()
